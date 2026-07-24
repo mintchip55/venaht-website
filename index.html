@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venaht</title>
+<meta name="description" content="Official website of Venaht.">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<div class="audio-player" id="audio-player" aria-hidden="true">
+  <button id="player-prev" class="player-nav" aria-label="Previous track">&#9664;</button>
+  <button id="player-toggle" class="player-toggle" aria-label="Play">&#9658;</button>
+  <button id="player-next" class="player-nav" aria-label="Next track">&#9654;</button>
+  <div class="player-info">
+    <span class="player-track" id="player-track">—</span>
+    <div class="player-bar">
+      <div class="player-bar-fill" id="player-bar-fill"></div>
+    </div>
+  </div>
+  <span class="player-count" id="player-count"></span>
+  <button id="player-close" class="player-close" aria-label="Close player">&times;</button>
+  <audio id="player-audio"></audio>
+</div>
+
+
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="index.html" class="wordmark">VENAHT</a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul class="nav-links">
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="releases.html">Releases</a></li>
+      <li><a href="journal.html">Journal</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <img class="hero-banner" src="images/opethy venaht layer mask 3.png" alt="Venaht">
+    <p class="hero-tagline">a slow walk through the dark of the desert</p>
+  </div>
+  <span class="hero-scroll-hint">&#8595; scroll</span>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="section-head">
+      <span class="eyebrow">About</span>
+      <h2>The Project</h2>
+    </div>
+    <p class="lede">Born from the ambiguous dust of subconscious inspirations, Venaht is an art/prog project led by Nate Perry. Drawing from the realms of progressive metal, gothic dream pop, and dark ambient, the songs sprawl and drift before collapsing inward — vast, dreamlike, and quietly menacing</p>
+    <p>Venaht's debut album, Immerens, is an extended exploration of identity and legacy — music for half-lit rooms and liminal cathedrals, where beauty and dread share the same air. Layered guitars and effects-drenched bass move through synths that dissolve any sense of place, while the vocals drift between falsetto and a sepulchral baritone.</p>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span>&#10022;</span></div>
+
+  <section class="tight">
+    <div class="section-head">
+      <span class="eyebrow">Latest</span>
+      <h2>Recent Release</h2>
+    </div>
+    <div class="grid releases" style="grid-template-columns: minmax(230px, 340px);">
+      <article class="card">
+        <div class="card-art"><img src="images/immerens.png" alt="Immerens cover art"></div>
+        <div class="card-body">
+          <span class="eyebrow">Album &middot; 2024</span>
+          <h3>Immerens</h3>
+          <p>An exploration of gothic etherealwave and dark ambient with dream pop aesthetics.</p>
+          <div class="card-links">
+            <a href="#" data-playlist='[
+              {"src":"https://archive.org/download/venaht-immerens/01%20-%20Intermission%20Luna.mp3","title":"Intermission Luna"},
+              {"src":"https://archive.org/download/venaht-immerens/02%20-%20Transparency.mp3","title":"Transparency"},
+              {"src":"https://archive.org/download/venaht-immerens/03%20-%20Lost%20in%20the%20Passage%20of%20Time.mp3","title":"Lost in the Passage of Time"},
+              {"src":"https://archive.org/download/venaht-immerens/04%20-%20Departure.mp3","title":"Departure"},
+              {"src":"https://archive.org/download/venaht-immerens/05%20-%20Dream%20Interrupted.mp3","title":"Dream Interrupted"},
+              {"src":"https://archive.org/download/venaht-immerens/06%20-%20Luminous%20Well.mp3","title":"Luminous Well"},
+              {"src":"https://archive.org/download/venaht-immerens/07%20-%20Fire%20Walk%20with%20Me.mp3","title":"Fire Walk with Me"},
+              {"src":"https://archive.org/download/venaht-immerens/08%20-%20Alter%20Ego.mp3","title":"Alter Ego"},
+              {"src":"https://archive.org/download/venaht-immerens/09%20-%20Quietus.mp3","title":"Quietus"},
+              {"src":"https://archive.org/download/venaht-immerens/10%20-%20Uncertainty.mp3","title":"Uncertainty"},
+              {"src":"https://archive.org/download/venaht-immerens/11%20-%20City%20Under%20Shadow.mp3","title":"City Under Shadow"},
+              {"src":"https://archive.org/download/venaht-immerens/12%20-%20Aubadoir.mp3","title":"Aubadoir"}
+            ]'>Listen</a>
+            <a href="releases.html">Details</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span>&#10022;</span></div>
+
+  <section class="tight">
+    <div class="section-head">
+      <span class="eyebrow">From the Journal</span>
+      <h2>Latest Entry</h2>
+    </div>
+    <span class="eyebrow">Jul 2026</span>
+    <h3 style="margin-top:0.5rem;">About Immerens</h3>
+    <p>Welcome to the new Venaht site. The intent for this site is to obviously focus on releases under my main project, Venaht, but it may also eventually include some stuff from my more light-hearted project called Catgazer as well. Hell, there may even be a section for YouTube videos at some point because I've always fancied the idea of making video essays on a variety of subjects. But I'm getting ahead of myself...</p>
+    <a class="read-more" href="journal.html" style="font-family: var(--font-display); font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase;">Read the journal &rarr;</a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wordmark">VENAHT</div>
+  <div class="social">
+    <a href="https://www.instagram.com/venahtmusic/">Instagram</a>
+    <a href="https://venaht.bandcamp.com/">Bandcamp</a>
+    <a href="https://www.youtube.com/@venahtmusic">YouTube</a>
+  </div>
+  <div class="wrap"><small>&copy; 2026 Venaht. All rights reserved.</small></div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

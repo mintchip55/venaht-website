@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal — Venaht</title>
+<meta name="description" content="Written entries and updates from Venaht.">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<div class="audio-player" id="audio-player" aria-hidden="true">
+  <button id="player-prev" class="player-nav" aria-label="Previous track">&#9664;</button>
+  <button id="player-toggle" class="player-toggle" aria-label="Play">&#9658;</button>
+  <button id="player-next" class="player-nav" aria-label="Next track">&#9654;</button>
+  <div class="player-info">
+    <span class="player-track" id="player-track">—</span>
+    <div class="player-bar">
+      <div class="player-bar-fill" id="player-bar-fill"></div>
+    </div>
+  </div>
+  <span class="player-count" id="player-count"></span>
+  <button id="player-close" class="player-close" aria-label="Close player">&times;</button>
+  <audio id="player-audio"></audio>
+</div>
+
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="index.html" class="wordmark">VENAHT</a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="releases.html">Releases</a></li>
+      <li><a href="journal.html" aria-current="page">Journal</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-header">
+  <span class="eyebrow">Written Word</span>
+  <h1>Journal</h1>
+  <p>Notes, updates, and whatever else finds its way out of the aether.</p>
+</header>
+
+<main class="wrap" style="max-width: 780px;">
+  <section>
+
+    <article class="journal-entry">
+      <span class="eyebrow">July 24th, 2026</span>
+      <h2>About Immerens</h2>
+      <p>Welcome to the new Venaht site. The intent for this site is to obviously focus on releases under my main project, Venaht, but it may also eventually include some stuff from my more light-hearted project called Catgazer as well. Hell, there may even be a section for YouTube videos at some point because I've always fancied the idea of making video essays on a variety of subjects. But I'm getting ahead of myself...</p>
+      <a class="read-more" href="journal/journal-entry-1.html">Continue reading &rarr;</a>
+    </article>
+
+    <!--<article class="journal-entry">
+      <span class="eyebrow">December 3, 2025</span>
+      <h2>Placeholder Entry Title II</h2>
+      <p>Donec malesuada, lorem non sagittis fermentum, arcu erat cursus mi, at fringilla lorem tortor
+        nec magna. Suspendisse potenti. Curabitur non nulla sit amet nisl tempus convallis quis ac
+        lectus.</p>
+      <a class="read-more" href="journal/journal-entry-2.html">Continue reading &rarr;</a>
+    </article>
+
+    <article class="journal-entry">
+      <span class="eyebrow">October 21, 2025</span>
+      <h2>Placeholder Entry Title III</h2>
+      <p>Vivamus suscipit tortor eget felis porttitor volutpat. Cras ultricies ligula sed magna
+        dictum porta. Nulla porttitor accumsan tincidunt. Vestibulum ac diam sit amet quam vehicula
+        elementum sed sit amet dui.</p>
+      <a class="read-more" href="journal/journal-entry-3.html">Continue reading &rarr;</a>
+    </article>
+  -->
+
+  </section>
+</main>
+
+<footer>
+  <div class="wordmark">VENAHT</div>
+  <div class="social">
+    <a href="https://www.instagram.com/venahtmusic/">Instagram</a>
+    <a href="https://venaht.bandcamp.com/">Bandcamp</a>
+    <a href="https://www.youtube.com/@venahtmusic">YouTube</a>
+  </div>
+  <div class="wrap"><small>&copy; 2026 Venaht. All rights reserved.</small></div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

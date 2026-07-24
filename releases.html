@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Releases — Venaht</title>
+<meta name="description" content="Discography and releases from Venaht.">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<div class="audio-player" id="audio-player" aria-hidden="true">
+  <button id="player-prev" class="player-nav" aria-label="Previous track">&#9664;</button>
+  <button id="player-toggle" class="player-toggle" aria-label="Play">&#9658;</button>
+  <button id="player-next" class="player-nav" aria-label="Next track">&#9654;</button>
+  <div class="player-info">
+    <span class="player-track" id="player-track">—</span>
+    <div class="player-bar">
+      <div class="player-bar-fill" id="player-bar-fill"></div>
+    </div>
+  </div>
+  <span class="player-count" id="player-count"></span>
+  <button id="player-close" class="player-close" aria-label="Close player">&times;</button>
+  <audio id="player-audio"></audio>
+</div>
+
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="index.html" class="wordmark">VENAHT</a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="releases.html" aria-current="page">Releases</a></li>
+      <li><a href="journal.html">Journal</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="page-header">
+  <span class="eyebrow">Discography</span>
+  <h1>Releases</h1>
+  <p>A grimoire of creations, old and new.</p>
+</header>
+
+<main class="wrap">
+  <section>
+    <div class="grid releases">
+
+      <article class="card">
+        <div class="card-art"><img src="images/immerens.png" alt="Immerens cover art"></div>
+        <div class="card-body">
+          <span class="eyebrow">Album &middot; 2024</span>
+          <h3>Immerens</h3>
+          <p>An exploration of gothic etherealwave and dark ambient with dream pop aesthetics.</p>
+          <div class="card-links">
+            <a href="#" data-playlist='[
+              {"src":"https://archive.org/download/venaht-immerens/01%20-%20Intermission%20Luna.mp3","title":"Intermission Luna"},
+              {"src":"https://archive.org/download/venaht-immerens/02%20-%20Transparency.mp3","title":"Transparency"},
+              {"src":"https://archive.org/download/venaht-immerens/03%20-%20Lost%20in%20the%20Passage%20of%20Time.mp3","title":"Lost in the Passage of Time"},
+              {"src":"https://archive.org/download/venaht-immerens/04%20-%20Departure.mp3","title":"Departure"},
+              {"src":"https://archive.org/download/venaht-immerens/05%20-%20Dream%20Interrupted.mp3","title":"Dream Interrupted"},
+              {"src":"https://archive.org/download/venaht-immerens/06%20-%20Luminous%20Well.mp3","title":"Luminous Well"},
+              {"src":"https://archive.org/download/venaht-immerens/07%20-%20Fire%20Walk%20with%20Me.mp3","title":"Fire Walk with Me"},
+              {"src":"https://archive.org/download/venaht-immerens/08%20-%20Alter%20Ego.mp3","title":"Alter Ego"},
+              {"src":"https://archive.org/download/venaht-immerens/09%20-%20Quietus.mp3","title":"Quietus"},
+              {"src":"https://archive.org/download/venaht-immerens/10%20-%20Uncertainty.mp3","title":"Uncertainty"},
+              {"src":"https://archive.org/download/venaht-immerens/11%20-%20City%20Under%20Shadow.mp3","title":"City Under Shadow"},
+              {"src":"https://archive.org/download/venaht-immerens/12%20-%20Aubadoir.mp3","title":"Aubadoir"}
+            ]'>Listen</a>
+            <a href="#">Lyrics</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-art"><img src="images/toxic frame of mind.jpg" alt="Toxic Frame of Mind cover art"></div>
+        <div class="card-body">
+          <span class="eyebrow">Single &middot; 2024</span>
+          <h3>Toxic Frame of Mind</h3>
+          <p>A nostalgic lookback at alternative metal with a prog edge. Predominantly written in 11/4.</p>
+          <div class="card-links">
+            <a href="#" data-playlist='[
+              {"src":"audio/singles/Toxic Frame of Mind.mp3","title":"Toxic Frame of Mind"}
+            ]'>Listen</a>
+            <a href="#" class="lyrics-link" data-title="Toxic Frame of Mind" data-lyrics="
+            It seems to me we’re trapped in a loop
+            Infinity spiraling down, down, down
+            Tearing at the seams the room in unraveling
+            Get a grip, it’s not your place
+            You’ve had the floor for too long
+            So give it all away
+
+            I wish you were dead
+
+            Slowly spinning drops in the air 
+            Corrupting sight looks through
+            Iron thoughts that leave us ensnared
+            Sneering face of a ghoul
+
+            In all our heads
+            No matter living or dead
+            Shrouded in a cloak of dread
+            Some things are better left unsaid
+
+            I wish you were dead
+
+            Insanity
+            A blood oath defined
+            Insanity of mine">Lyrics</a>
+            </div>
+          </div>
+        </div>
+      </article>
+<!-- 
+      <article class="card">
+        <div class="card-art"><span>Cover Art</span></div>
+        <div class="card-body">
+          <span class="eyebrow">Single &middot; 2025</span>
+          <h3>Placeholder Title III</h3>
+          <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat
+            nulla pariatur.</p>
+          <div class="card-links">
+            <a href="#">Listen</a>
+            <a href="#">Lyrics</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-art"><span>Cover Art</span></div>
+        <div class="card-body">
+          <span class="eyebrow">Single &middot; 2024</span>
+          <h3>Placeholder Title IV</h3>
+          <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit
+            anim id est laborum.</p>
+          <div class="card-links">
+            <a href="#">Listen</a>
+            <a href="#">Lyrics</a>
+          </div>
+        </div>
+      </article>
+    -->
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wordmark">VENAHT</div>
+  <div class="social">
+    <a href="https://www.instagram.com/venahtmusic/">Instagram</a>
+    <a href="https://venaht.bandcamp.com/">Bandcamp</a>
+    <a href="https://www.youtube.com/@venahtmusic">YouTube</a>
+  </div>
+  <div class="wrap"><small>&copy; 2026 Venaht. All rights reserved.</small></div>
+</footer>
+
+<script src="script.js"></script>
+
+<div class="lyrics-overlay" id="lyricsOverlay">
+  <div class="lyrics-modal">
+    <button class="lyrics-close" id="lyricsClose" aria-label="Close lyrics">&times;</button>
+    <h3 id="lyricsTitle"></h3>
+    <div class="lyrics-text" id="lyricsText"></div>
+  </div>
+</div>
+
+</body>
+</html>
