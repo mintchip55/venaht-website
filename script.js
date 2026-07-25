@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-//The Audio Play Logic
+// The Audio Player Logic
 
 document.addEventListener('DOMContentLoaded', () => {
   const player = document.getElementById('audio-player');
@@ -19,41 +19,115 @@ document.addEventListener('DOMContentLoaded', () => {
   const nextBtn = document.getElementById('player-next');
   const closeBtn = document.getElementById('player-close');
   const trackLabel = document.getElementById('player-track');
+  const albumLabel = document.getElementById('player-album');
+  const artImg = document.getElementById('player-art');
   const countLabel = document.getElementById('player-count');
   const barFill = document.getElementById('player-bar-fill');
   const bar = document.querySelector('.player-bar');
 
+  const lyricsBtn = document.getElementById('player-lyrics-btn');
+  const lyricsPanel = document.getElementById('lyrics-panel');
+  const lyricsContent = document.getElementById('lyrics-content');
+  const lyricsTrackName = document.getElementById('lyrics-track-name');
+
+  const playlistBtn = document.getElementById('player-playlist-btn');
+  const playlistPanel = document.getElementById('playlist-panel');
+  const playlistList = document.getElementById('playlist-list');
+  const playlistAlbumName = document.getElementById('playlist-album-name');
+
+  const volumeBtn = document.getElementById('player-volume-btn');
+  const volumeSlider = document.getElementById('player-volume-slider');
+
   if (!player || !audio) return;
 
-  let queue = [];      // [{src, title}, ...]
+  let queue = [];
   let index = 0;
+  let albumName = '';
+  let albumArt = '';
+
+  function renderPlaylist() {
+    playlistList.innerHTML = '';
+    queue.forEach((track, i) => {
+      const li = document.createElement('li');
+      li.className = 'playlist-row' + (i === index ? ' is-current' : '');
+      li.innerHTML = `
+        <span class="track-index">${i === index ? '&#9658;' : i + 1}</span>
+        <span class="track-name">${track.title}</span>
+      `;
+      li.addEventListener('click', () => loadTrack(i));
+      playlistList.appendChild(li);
+    });
+  }
 
   function loadTrack(i, autoplay = true) {
     if (i < 0 || i >= queue.length) return;
     index = i;
-    audio.src = queue[index].src;
-    trackLabel.textContent = queue[index].title;
+    const track = queue[index];
+
+    audio.src = track.src;
+    trackLabel.textContent = track.title;
+    lyricsTrackName.textContent = track.title;
+    lyricsContent.textContent = track.lyrics && track.lyrics.trim()
+      ? track.lyrics
+      : 'Lyrics unavailable.';
+
     countLabel.textContent = queue.length > 1 ? `${index + 1} / ${queue.length}` : '';
     nextBtn.style.visibility = queue.length > 1 ? 'visible' : 'hidden';
     prevBtn.style.visibility = queue.length > 1 ? 'visible' : 'hidden';
+
+    renderPlaylist();
     if (autoplay) audio.play();
   }
 
-  // Single track: data-track + data-title
-  // Album/playlist: data-playlist='[{"src":"...","title":"..."}, ...]'
-  document.querySelectorAll('[data-track], [data-playlist]').forEach(link => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
+  function openPanel(panel) {
+    [lyricsPanel, playlistPanel].forEach(p => {
+      const isTarget = p === panel;
+      p.classList.toggle('open', isTarget);
+      p.setAttribute('aria-hidden', isTarget ? 'false' : 'true');
+    });
+    lyricsBtn.setAttribute('aria-expanded', panel === lyricsPanel ? 'true' : 'false');
+    playlistBtn.setAttribute('aria-expanded', panel === playlistPanel ? 'true' : 'false');
+  }
 
-      if (link.hasAttribute('data-playlist')) {
-        queue = JSON.parse(link.getAttribute('data-playlist'));
-      } else {
-        queue = [{
-          src: link.getAttribute('data-track'),
-          title: link.getAttribute('data-title') || 'Untitled'
-        }];
-      }
+  function closePanels() {
+    [lyricsPanel, playlistPanel].forEach(p => {
+      p.classList.remove('open');
+      p.setAttribute('aria-hidden', 'true');
+    });
+    lyricsBtn.setAttribute('aria-expanded', 'false');
+    playlistBtn.setAttribute('aria-expanded', 'false');
+  }
 
+document.querySelectorAll('[data-release], [data-track], [data-playlist]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+
+    if (link.hasAttribute('data-release')) {
+      const release = VENAHT_RELEASES[link.getAttribute('data-release')];
+      if (!release) return;
+      queue = release.tracks;
+      albumName = release.album;
+      albumArt = release.art;
+    } else if (link.hasAttribute('data-playlist')) {
+      queue = JSON.parse(link.getAttribute('data-playlist'));
+      albumName = link.getAttribute('data-album') || '';
+      albumArt = link.getAttribute('data-art') || '';
+    } else {
+      queue = [{
+        src: link.getAttribute('data-track'),
+        title: link.getAttribute('data-title') || 'Untitled',
+        lyrics: link.getAttribute('data-lyrics') || ''
+      }];
+      albumName = link.getAttribute('data-album') || '';
+      albumArt = link.getAttribute('data-art') || '';
+    }
+
+      albumLabel.textContent = albumName ? `Now playing from ${albumName}` : '';
+      playlistAlbumName.textContent = albumName || 'this release';
+      artImg.src = albumArt;
+      artImg.alt = albumName ? `${albumName} cover art` : '';
+
+      closePanels();
       loadTrack(0);
       player.classList.add('open');
       player.setAttribute('aria-hidden', 'false');
@@ -86,58 +160,29 @@ document.addEventListener('DOMContentLoaded', () => {
     audio.currentTime = pct * audio.duration;
   });
 
+  lyricsBtn.addEventListener('click', () => {
+    lyricsPanel.classList.contains('open') ? closePanels() : openPanel(lyricsPanel);
+  });
+  playlistBtn.addEventListener('click', () => {
+    playlistPanel.classList.contains('open') ? closePanels() : openPanel(playlistPanel);
+  });
+  document.querySelectorAll('[data-close-panel]').forEach(btn => {
+    btn.addEventListener('click', closePanels);
+  });
+
+  volumeSlider.addEventListener('input', () => {
+    audio.volume = parseFloat(volumeSlider.value);
+    audio.muted = audio.volume === 0;
+  });
+  volumeBtn.addEventListener('click', () => {
+    audio.muted = !audio.muted;
+    volumeSlider.value = audio.muted ? 0 : (audio.volume || 1);
+  });
+
   closeBtn.addEventListener('click', () => {
     audio.pause();
     player.classList.remove('open');
     player.setAttribute('aria-hidden', 'true');
+    closePanels();
   });
-});
-
-
-
-//The Lyrics Overlay Logic
-
-document.addEventListener('DOMContentLoaded', () => {
-  const overlay = document.getElementById('lyricsOverlay');
-  const overlayTitle = document.getElementById('lyricsTitle');
-  const overlayText = document.getElementById('lyricsText');
-
-  function openOverlay(title, lyrics) {
-    overlayTitle.textContent = title || '';
-    overlayText.textContent = lyrics || 'Lyrics coming soon.';
-    overlay.style.display = 'flex';
-    // force a reflow so the browser registers the display change
-    // before opacity/transform kick in, so the transition actually plays
-    void overlay.offsetWidth;
-    overlay.classList.add('open');
-  }
-
-  function closeOverlay() {
-    overlay.classList.remove('open');
-    overlay.addEventListener('transitionend', function handler(e) {
-      if (e.propertyName === 'opacity' && !overlay.classList.contains('open')) {
-        overlay.style.display = 'none';
-        overlay.removeEventListener('transitionend', handler);
-      }
-    });
-  }
-
-  if (overlay) {
-    document.querySelectorAll('.lyrics-link').forEach(link => {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        openOverlay(link.dataset.title, link.dataset.lyrics);
-      });
-    });
-
-    document.getElementById('lyricsClose').addEventListener('click', closeOverlay);
-
-    overlay.addEventListener('click', (e) => {
-      if (e.target === overlay) closeOverlay();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && overlay.classList.contains('open')) closeOverlay();
-    });
-  }
 });

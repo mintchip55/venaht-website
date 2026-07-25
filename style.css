@@ -463,8 +463,37 @@ footer small {
   padding: 0.8rem 1.4rem;
   transform: translateY(100%);
   transition: transform 0.35s ease;
+  flex-wrap: nowrap;
+  gap: 1rem;
 }
 .audio-player.open { transform: translateY(0); }
+
+.player-transport {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.player-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.player-art {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 2px;
+  border: 1px solid var(--hairline-strong);
+  flex-shrink: 0;
+  background: var(--ink-raised);
+}
+
+.player-info { flex: 1; min-width: 0; }
 
 .player-toggle,
 .player-close {
@@ -493,6 +522,18 @@ footer small {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.player-album {
+  display: block;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 0.72rem;
+  color: rgba(248,248,248,0.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 0.15rem;
 }
 
 .player-bar {
@@ -527,11 +568,150 @@ footer small {
   flex-shrink: 0;
 }
 
-@media (max-width: 560px) {
-  .audio-player { padding: 0.7rem 1rem; gap: 0.7rem; }
-  .player-track { font-size: 0.7rem; }
+.player-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-shrink: 0;
 }
 
+.player-icon-btn {
+  background: none;
+  border: none;
+  color: var(--paper);
+  opacity: 0.75;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 0.3rem;
+  border-radius: 2px;
+}
+.player-icon-btn:hover,
+.player-icon-btn[aria-expanded="true"] {
+  opacity: 1;
+  background: rgba(248,248,248,0.08);
+}
+
+.player-volume {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.volume-slider {
+  width: 80px;
+  accent-color: var(--paper);
+  cursor: pointer;
+}
+
+/*@media (max-width: 560px) {
+  .audio-player { padding: 0.7rem 1rem; gap: 0.7rem; }
+  .player-track { font-size: 0.7rem; }
+}*/
+
+/* ---------- popover panels ---------- */
+
+.player-panel {
+  position: absolute;
+  bottom: 100%;
+  right: 1.4rem;
+  width: min(360px, 90vw);
+  max-height: 340px;
+  background: var(--nav);
+  border: 1px solid rgba(248,248,248,0.14);
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  box-shadow: 0 -8px 24px rgba(0,0,0,0.35);
+  display: flex;
+  flex-direction: column;
+  transform: translateY(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.player-panel.open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.player-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid rgba(248,248,248,0.1);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+.player-panel-head em { font-style: italic; color: var(--text); text-transform: none; letter-spacing: 0; }
+
+.panel-close {
+  background: none;
+  border: none;
+  color: var(--paper);
+  font-size: 1.2rem;
+  cursor: pointer;
+  opacity: 0.7;
+  line-height: 1;
+}
+.panel-close:hover { opacity: 1; }
+
+.player-panel-body {
+  padding: 1rem 1.1rem 1.3rem;
+  overflow-y: auto;
+  font-family: var(--font-body);
+  color: var(--paper);
+  white-space: pre-line;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.playlist-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem 0.5rem 0.8rem;
+}
+
+.playlist-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0.6rem;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.playlist-row:hover { background: rgba(248,248,248,0.06); }
+.playlist-row.is-current { background: rgba(248,248,248,0.1); }
+
+.playlist-row .track-index {
+  width: 1.4rem;
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+.playlist-row.is-current .track-index { color: var(--paper); }
+
+.playlist-row .track-name {
+  flex: 1;
+  font-size: 0.98rem;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.playlist-row.is-current .track-name { color: var(--paper); }
+
+@media (max-width: 640px) {
+  .player-album { display: none; }
+  .player-volume { display: none; } /* mobile: hide slider, keep mute icon if you want — see note below */
+  .player-panel { right: 0.6rem; left: 0.6rem; width: auto; }
+}
 
 /* ---------- Lyrics Overlay ---------- */
 

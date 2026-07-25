@@ -9,18 +9,59 @@
 </head>
 
 <div class="audio-player" id="audio-player" aria-hidden="true">
-  <button id="player-prev" class="player-nav" aria-label="Previous track">&#9664;</button>
-  <button id="player-toggle" class="player-toggle" aria-label="Play">&#9658;</button>
-  <button id="player-next" class="player-nav" aria-label="Next track">&#9654;</button>
-  <div class="player-info">
-    <span class="player-track" id="player-track">—</span>
-    <div class="player-bar">
-      <div class="player-bar-fill" id="player-bar-fill"></div>
+
+  <div class="player-transport">
+    <button id="player-prev" class="player-nav" aria-label="Previous track">&#9664;</button>
+    <button id="player-toggle" class="player-toggle" aria-label="Play">&#9658;</button>
+    <button id="player-next" class="player-nav" aria-label="Next track">&#9654;</button>
+  </div>
+
+  <div class="player-identity">
+    <img id="player-art" class="player-art" src="" alt="" />
+    <div class="player-info">
+      <span class="player-album" id="player-album">—</span>
+      <span class="player-track" id="player-track">—</span>
+      <div class="player-bar">
+        <div class="player-bar-fill" id="player-bar-fill"></div>
+      </div>
     </div>
   </div>
-  <span class="player-count" id="player-count"></span>
-  <button id="player-close" class="player-close" aria-label="Close player">&times;</button>
+
+  <div class="player-actions">
+    <button id="player-lyrics-btn" class="player-icon-btn" aria-label="Lyrics" aria-expanded="false" title="Lyrics">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h9l4 4v14H6z"/><path d="M9 8h7M9 12h7M9 16h4"/></svg>
+    </button>
+    <button id="player-playlist-btn" class="player-icon-btn" aria-label="Playlist" aria-expanded="false" title="Playlist">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h11M4 12h11M4 18h6"/><circle cx="19" cy="16" r="2.4"/><path d="M21.4 16V6l-3 1"/></svg>
+    </button>
+    <div class="player-volume">
+      <button id="player-volume-btn" class="player-icon-btn" aria-label="Mute" title="Mute">
+        <svg id="volume-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 010 6"/></svg>
+      </button>
+      <input type="range" id="player-volume-slider" class="volume-slider" min="0" max="1" step="0.01" value="1" aria-label="Volume">
+    </div>
+    <span class="player-count" id="player-count"></span>
+    <button id="player-close" class="player-close" aria-label="Close player">&times;</button>
+  </div>
+
   <audio id="player-audio"></audio>
+
+  <div class="player-panel" id="lyrics-panel" aria-hidden="true">
+    <div class="player-panel-head">
+      <span id="lyrics-track-name">Lyrics</span>
+      <button class="panel-close" data-close-panel="lyrics-panel" aria-label="Close lyrics">&times;</button>
+    </div>
+    <div class="player-panel-body" id="lyrics-content">Lyrics unavailable.</div>
+  </div>
+
+  <div class="player-panel" id="playlist-panel" aria-hidden="true">
+    <div class="player-panel-head">
+      <span>Now Playing From <em id="playlist-album-name">—</em></span>
+      <button class="panel-close" data-close-panel="playlist-panel" aria-label="Close playlist">&times;</button>
+    </div>
+    <ul class="player-panel-body playlist-list" id="playlist-list"></ul>
+  </div>
+
 </div>
 
 <body>
@@ -55,20 +96,7 @@
           <h3>Immerens</h3>
           <p>An exploration of gothic etherealwave and dark ambient with dream pop aesthetics.</p>
           <div class="card-links">
-            <a href="#" data-playlist='[
-              {"src":"https://archive.org/download/venaht-immerens/01%20-%20Intermission%20Luna.mp3","title":"Intermission Luna"},
-              {"src":"https://archive.org/download/venaht-immerens/02%20-%20Transparency.mp3","title":"Transparency"},
-              {"src":"https://archive.org/download/venaht-immerens/03%20-%20Lost%20in%20the%20Passage%20of%20Time.mp3","title":"Lost in the Passage of Time"},
-              {"src":"https://archive.org/download/venaht-immerens/04%20-%20Departure.mp3","title":"Departure"},
-              {"src":"https://archive.org/download/venaht-immerens/05%20-%20Dream%20Interrupted.mp3","title":"Dream Interrupted"},
-              {"src":"https://archive.org/download/venaht-immerens/06%20-%20Luminous%20Well.mp3","title":"Luminous Well"},
-              {"src":"https://archive.org/download/venaht-immerens/07%20-%20Fire%20Walk%20with%20Me.mp3","title":"Fire Walk with Me"},
-              {"src":"https://archive.org/download/venaht-immerens/08%20-%20Alter%20Ego.mp3","title":"Alter Ego"},
-              {"src":"https://archive.org/download/venaht-immerens/09%20-%20Quietus.mp3","title":"Quietus"},
-              {"src":"https://archive.org/download/venaht-immerens/10%20-%20Uncertainty.mp3","title":"Uncertainty"},
-              {"src":"https://archive.org/download/venaht-immerens/11%20-%20City%20Under%20Shadow.mp3","title":"City Under Shadow"},
-              {"src":"https://archive.org/download/venaht-immerens/12%20-%20Aubadoir.mp3","title":"Aubadoir"}
-            ]'>Listen</a>
+            <a href="#" data-release="immerens">Listen</a>
             <a href="#">Lyrics</a>
           </div>
         </div>
@@ -81,9 +109,7 @@
           <h3>Toxic Frame of Mind</h3>
           <p>A nostalgic lookback at alternative metal with a prog edge. Predominantly written in 11/4.</p>
           <div class="card-links">
-            <a href="#" data-playlist='[
-              {"src":"https://pub-6b7fad43856e40a48ef4af75405f1846.r2.dev/Toxic%20Frame%20of%20Mind.mp3","title":"Toxic Frame of Mind"}
-            ]'>Listen</a>
+            <a href="#" data-release="toxic_frame_of_mind">Listen</a>
             <a href="#" class="lyrics-link" data-title="Toxic Frame of Mind" data-lyrics="
             It seems to me we’re trapped in a loop
             Infinity spiraling down, down, down
@@ -156,6 +182,7 @@
   <div class="wrap"><small>&copy; 2026 Venaht. All rights reserved.</small></div>
 </footer>
 
+<script src="data/releases.js"></script>
 <script src="script.js"></script>
 
 <div class="lyrics-overlay" id="lyricsOverlay">
