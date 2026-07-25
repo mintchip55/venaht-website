@@ -794,6 +794,66 @@ footer small {
   color: var(--text);
 }
 
+/*--new lyrics code--*/
+.lyrics-track-list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.lyrics-track-list li {
+  border-bottom: 1px solid var(--hairline);
+}
+.lyrics-track-list li:last-child { border-bottom: none; }
+
+.lyrics-track-list button {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  padding: 0.75rem 0.3rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.lyrics-track-list button:hover { color: var(--paper); }
+
+.lyrics-track-list .track-index {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  width: 1.3rem;
+  flex-shrink: 0;
+}
+
+.lyrics-track-list button.is-unavailable {
+  color: #5a5a5a;
+  cursor: not-allowed;
+}
+.lyrics-track-list button.is-unavailable:hover { color: #5a5a5a; }
+
+.lyrics-back {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 1.2rem;
+}
+.lyrics-back:hover { color: var(--paper); }
+
+/*--end new lyrics code--*/
+
+
 @media (prefers-reduced-motion: reduce) {
   .lyrics-overlay.open,
   .lyrics-modal { animation: none; }

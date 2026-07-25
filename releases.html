@@ -6,6 +6,10 @@
 <title>Releases — Venaht</title>
 <meta name="description" content="Discography and releases from Venaht.">
 <link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 </head>
 
 <div class="audio-player" id="audio-player" aria-hidden="true">
@@ -64,6 +68,23 @@
 
 </div>
 
+<div class="lyrics-overlay" id="lyrics-overlay" aria-hidden="true">
+  <div class="lyrics-modal">
+    <button class="lyrics-close" id="lyrics-overlay-close" aria-label="Close lyrics">&times;</button>
+
+    <div id="lyrics-list-view">
+      <h3 id="lyrics-album-title">Lyrics</h3>
+      <ul class="lyrics-track-list" id="lyrics-track-list"></ul>
+    </div>
+
+    <div id="lyrics-detail-view" hidden>
+      <button class="lyrics-back" id="lyrics-back-btn">&larr; Back to tracklist</button>
+      <h3 id="lyrics-detail-title"></h3>
+      <div class="lyrics-text" id="lyrics-detail-text"></div>
+    </div>
+  </div>
+</div>
+
 <body>
 
 <nav class="site-nav">
@@ -97,7 +118,7 @@
           <p>An exploration of gothic etherealwave and dark ambient with dream pop aesthetics.</p>
           <div class="card-links">
             <a href="#" data-release="immerens">Listen</a>
-            <a href="#">Lyrics</a>
+            <a href="#" data-lyrics-release="immerens">Lyrics</a>
           </div>
         </div>
       </article>
@@ -110,31 +131,7 @@
           <p>A nostalgic lookback at alternative metal with a prog edge. Predominantly written in 11/4.</p>
           <div class="card-links">
             <a href="#" data-release="toxic_frame_of_mind">Listen</a>
-            <a href="#" class="lyrics-link" data-title="Toxic Frame of Mind" data-lyrics="
-            It seems to me we’re trapped in a loop
-            Infinity spiraling down, down, down
-            Tearing at the seams the room in unraveling
-            Get a grip, it’s not your place
-            You’ve had the floor for too long
-            So give it all away
-
-            I wish you were dead
-
-            Slowly spinning drops in the air 
-            Corrupting sight looks through
-            Iron thoughts that leave us ensnared
-            Sneering face of a ghoul
-
-            In all our heads
-            No matter living or dead
-            Shrouded in a cloak of dread
-            Some things are better left unsaid
-
-            I wish you were dead
-
-            Insanity
-            A blood oath defined
-            Insanity of mine">Lyrics</a>
+            <a href="#" data-lyrics-release="toxic_frame_of_mind">Lyrics</a>
             </div>
           </div>
         </div>
@@ -178,6 +175,7 @@
     <a href="https://www.instagram.com/venahtmusic/">Instagram</a>
     <a href="https://venaht.bandcamp.com/">Bandcamp</a>
     <a href="https://www.youtube.com/@venahtmusic">YouTube</a>
+    <a href="https://bsky.app/profile/venaht.bsky.social">Bluesky</a>
   </div>
   <div class="wrap"><small>&copy; 2026 Venaht. All rights reserved.</small></div>
 </footer>

@@ -186,3 +186,82 @@ document.querySelectorAll('[data-release], [data-track], [data-playlist]').forEa
     closePanels();
   });
 });
+
+// Lyrics browsing overlay (list -> detail), driven by VENAHT_RELEASES data
+
+document.addEventListener('DOMContentLoaded', () => {
+  const overlay = document.getElementById('lyrics-overlay');
+  if (!overlay || typeof VENAHT_RELEASES === 'undefined') return;
+
+  const closeBtn = document.getElementById('lyrics-overlay-close');
+  const listView = document.getElementById('lyrics-list-view');
+  const albumTitle = document.getElementById('lyrics-album-title');
+  const trackList = document.getElementById('lyrics-track-list');
+
+  const detailView = document.getElementById('lyrics-detail-view');
+  const backBtn = document.getElementById('lyrics-back-btn');
+  const detailTitle = document.getElementById('lyrics-detail-title');
+  const detailText = document.getElementById('lyrics-detail-text');
+
+  function showList() {
+    detailView.hidden = true;
+    listView.hidden = false;
+  }
+
+  function showDetail(track) {
+    detailTitle.textContent = track.title;
+    detailText.textContent = track.lyrics && track.lyrics.trim()
+      ? track.lyrics
+      : 'Lyrics unavailable.';
+    listView.hidden = true;
+    detailView.hidden = false;
+  }
+
+  function openOverlay(release) {
+    albumTitle.textContent = release.album;
+    trackList.innerHTML = '';
+
+    release.tracks.forEach(track => {
+      const li = document.createElement('li');
+      const hasLyrics = track.lyrics && track.lyrics.trim();
+      const btn = document.createElement('button');
+      btn.className = hasLyrics ? '' : 'is-unavailable';
+      btn.innerHTML = `<span class="track-index">&#9670;</span><span>${track.title}</span>`;
+      if (hasLyrics) {
+        btn.addEventListener('click', () => showDetail(track));
+      } else {
+        btn.disabled = true;
+      }
+      li.appendChild(btn);
+      trackList.appendChild(li);
+    });
+
+    showList();
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeOverlay() {
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+  }
+
+  document.querySelectorAll('[data-lyrics-release]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const release = VENAHT_RELEASES[link.getAttribute('data-lyrics-release')];
+      if (release) openOverlay(release);
+    });
+  });
+
+  backBtn.addEventListener('click', showList);
+  closeBtn.addEventListener('click', closeOverlay);
+
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) closeOverlay();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) closeOverlay();
+  });
+});
