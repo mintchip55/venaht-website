@@ -10,10 +10,10 @@
   --ink: #200B23;
   --ink-raised: #2b1030;
   --paper: #F8F8F8;
-  --text: #939185;
+  --text: #9f9d93;
   --text-muted: #888888;
-  --link: #6E5E66;
-  --link-hover: #b6a2ab;
+  --link: #95838C;
+  --link-hover: #C7B8BE;
   --nav: #5D4B68;
   --hairline: rgba(147, 145, 133, 0.16);
   --hairline-strong: rgba(147, 145, 133, 0.3);
@@ -132,6 +132,9 @@ p { margin: 0 0 1.2em; max-width: var(--measure); }
   color: var(--paper);
   text-decoration: none;
   border: none;
+  line-height: 1;
+  position: relative;
+  top: 2px;
 }
 .site-nav .wordmark:hover { color: var(--paper); opacity: 0.8; border: none; }
 
@@ -222,7 +225,7 @@ p { margin: 0 0 1.2em; max-width: var(--measure); }
   height: auto;
   display: block;
   margin: 0 auto 1.6rem;
-  filter: drop-shadow(0 0 40px rgba(0,0,0,0.6));
+  filter: drop-shadow(0 0 40px rgba(0,0,0,0.6)) brightness(1.15) contrast(1.1);
 }
 
 .hero-tagline {
